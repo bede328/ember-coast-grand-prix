@@ -112,7 +112,7 @@ function finishRace() {
   state.results = ranked.map(k => ({
     name: k.name, body: k.body, isPlayer: k.isPlayer, place: k.place,
     finished: k.finished, finishTime: k.finishTime,
-    gap: (mine - progressOf(k, state.trackLen)) / 55,
+    gap: (mine - progressOf(k, state.trackLen)) / 8200,
   }));
   sound.fanfare();
   for (let i = 0; i < 130; i++) {
@@ -385,7 +385,7 @@ function frame(now) {
   frame.last = now;
   if (!state.shot) update(dt);
   drawWorld(ctx, state);
-  drawHud(ctx, state);
+  if (state.phase !== 'finished') drawHud(ctx, state);
   if (state.phase === 'countdown') drawCountdown(ctx, state);
   if (state.phase === 'finished' && state.results) { drawConfetti(); drawResults(ctx, state); }
   requestAnimationFrame(frame);
@@ -418,8 +418,8 @@ function stageShot(name) {
   } else if (name === 'race') {
     state.phase = 'race';
     state.raceTime = 31.2; state.bestLap = 15.8;
-    state.position = 52 * SEG_LEN - PLAYER_Z;
-    p.z = 52 * SEG_LEN; p.x = -0.18; p.lap = 2;
+    state.position = 330 * SEG_LEN - PLAYER_Z;
+    p.z = 330 * SEG_LEN; p.x = -0.18; p.lap = 2;
     p.speed = MAX_SPEED * 0.97; p.drift = 1; p.item = 'orb'; p.boost = 0.9;
     state.driftCharge = 0.82;
     state.steerVisual = 0.8;
@@ -436,7 +436,7 @@ function stageShot(name) {
     p.speed = MAX_SPEED * 1.05; p.shield = 6; p.boost = 0.6;
     const spots = [[2600, -0.25], [5200, 0.4], [-1800, -0.4], [-3400, 0.35], [-5600, -0.2], [-8200, 0.45], [9800, -0.55]];
     state.karts.slice(1).forEach((k, i) => { place(k, p.z + spots[i][0], spots[i][1]); k.lap = 3; });
-    state.karts[1].spin = 0.9;
+    state.karts[1].spin = 1.05;
     state.orbs.push({ z: p.z + 1850, x: -0.2, owner: p, target: state.karts[1], speed: 0, age: 0, segIndex: findSegment(state.segments, p.z + 1850).index });
     state.slicks.push({ z: p.z + 5600, x: 0.45, owner: state.karts[2], age: 3, segIndex: findSegment(state.segments, p.z + 5600).index });
     rankKarts(state.karts, state.trackLen);

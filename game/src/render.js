@@ -190,7 +190,7 @@ function drawSprite(ctx, sprite, seg) {
   const destY = seg.p1.screen.y;
   const s = scale * 235000 * (sprite.scale || 1);
   if (s < 14 && sprite.type !== 'banner') return;
-  if (sprite.type === 'banner' && s < 46) return;
+  if (sprite.type === 'banner' && (s < 46 || s > 150)) return;
   if (destY < seg.clip - 4 && sprite.type !== 'banner') return;
   if (sprite.type === 'palm') drawPalm(ctx, destX, destY, s / 130);
   else if (sprite.type === 'lantern') drawLantern(ctx, destX, destY, s / 130);
@@ -288,8 +288,8 @@ export function drawKart(ctx, kart, x, y, s, opts = {}) {
   ctx.fillStyle = 'rgba(255,255,255,0.85)';
   ctx.fillRect(-64, -104, 128, 4);
   ctx.fillStyle = '#241a33';
-  ctx.fillRect(-46, -92, 8, 34);
-  ctx.fillRect(38, -92, 8, 34);
+  ctx.fillRect(-48, -92, 11, 36);
+  ctx.fillRect(37, -92, 11, 36);
   // Seat and driver
   ctx.fillStyle = '#2a2138';
   ctx.beginPath(); ctx.ellipse(0, -58, 27, 15, 0, 0, Math.PI * 2); ctx.fill();
@@ -435,7 +435,7 @@ export function drawWorld(ctx, state) {
       const ks = seg.p1.screen.scale * 2150;
       if (ks < 0.05) continue;
       drawKart(ctx, kart, kx, seg.p1.screen.y, Math.min(1.22, ks), { time: state.time });
-      if (ks > 0.34) {
+      if (ks > 0.34 && state.phase !== 'countdown') {
         ctx.fillStyle = 'rgba(20,12,32,0.72)';
         const label = `${kart.place} ${kart.name}`;
         ctx.font = 'bold 15px Arial, Helvetica, sans-serif';

@@ -4,7 +4,7 @@ import { W, H } from './render.js';
 import { ITEMS } from './items.js';
 
 export function fmtTime(sec) {
-  if (!isFinite(sec) || sec <= 0) return '--:--.-';
+  if (!isFinite(sec) || sec < 0) return '--:--.-';
   const m = Math.floor(sec / 60);
   const s = sec - m * 60;
   return `${m}:${s.toFixed(1).padStart(4, '0')}`;
@@ -87,7 +87,7 @@ export function drawHud(ctx, state) {
   ctx.fillText(fmtTime(state.raceTime), W / 2, 50);
   ctx.fillStyle = '#ffb45e';
   ctx.font = 'bold 14px Arial, Helvetica, sans-serif';
-  ctx.fillText(`BEST LAP ${fmtTime(state.bestLap)}`, W / 2, 69);
+  ctx.fillText(state.bestLap > 0 ? `BEST LAP ${fmtTime(state.bestLap)}` : 'BEST LAP —', W / 2, 69);
   // Item slot, top right.
   panel(ctx, W - 268, 14, 252, 86);
   ctx.textAlign = 'left';
@@ -237,7 +237,7 @@ export function drawResults(ctx, state) {
   ctx.fillStyle = '#ffd23f';
   ctx.font = 'bold 39px Arial, Helvetica, sans-serif';
   const mine = rows.find(r => r.isPlayer);
-  ctx.fillText(mine.place === 1 ? '🏆 YOU WIN THE GRAND PRIX!' : `FINISHED ${mine.place}${['st','nd','rd'][mine.place-1] || 'th'}`, W / 2, py + 52);
+  ctx.fillText(mine.place === 1 ? '★ YOU WIN THE GRAND PRIX! ★' : `FINISHED ${mine.place}${['st','nd','rd'][mine.place-1] || 'th'}`, W / 2, py + 52);
   ctx.fillStyle = '#ffb45e';
   ctx.font = 'bold 17px Arial, Helvetica, sans-serif';
   ctx.fillText(`Your time ${fmtTime(state.raceTime)} · best lap ${fmtTime(state.bestLap)}`, W / 2, py + 80);
@@ -259,7 +259,7 @@ export function drawResults(ctx, state) {
     ctx.fillText(r.name, px + 138, y);
     ctx.textAlign = 'right';
     ctx.fillStyle = '#ffb45e';
-    ctx.fillText(r.finished ? fmtTime(r.finishTime) : `+${Math.max(0, Math.round(r.gap))} m`, px + pw - 44, y);
+    ctx.fillText(r.finished ? fmtTime(r.finishTime) : `+${Math.max(0, r.gap).toFixed(1)}s`, px + pw - 44, y);
   });
   ctx.textAlign = 'center';
   ctx.fillStyle = '#7df9e8';

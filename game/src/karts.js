@@ -1,6 +1,6 @@
 // The eight racers: names, colours and driving temperaments are our own.
 export const RACERS = [
-  { name: 'YOU',   body: '#ffcf3f', trim: '#e33f2e', helmet: '#fff4d6', skill: 1.0 },
+  { name: 'YOU',   body: '#ff8c2e', trim: '#c22e1f', helmet: '#fff4d6', skill: 1.0 },
   { name: 'MIRA',  body: '#2ec4b6', trim: '#0b5d56', helmet: '#eafffb', skill: 1.018 },
   { name: 'JUNO',  body: '#ef476f', trim: '#7c1030', helmet: '#ffe3ec', skill: 1.008 },
   { name: 'PIKE',  body: '#4cc9f0', trim: '#144d73', helmet: '#e3f6ff', skill: 0.998 },
